@@ -195,6 +195,43 @@ html.lock{overflow:hidden}
 .light .svc p{font-family:'Inter Tight',sans-serif;font-size:16px;line-height:1.5}
 .clients .mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em}
 .wall span{font-family:'Inter Tight',sans-serif;font-weight:800;font-style:normal!important;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(22px,2.7vw,40px);line-height:1.1}
+
+/* BASTIDORES: mosaico de colunas verticais, sangrado, duas fileiras que deslizam em sentidos opostos */
+.bts{position:relative;padding:112px 0 104px;background:var(--black);overflow:hidden;border-bottom:1px solid var(--line)}
+.bts-head{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-end;justify-content:space-between;margin-bottom:44px}
+.bts-head .lbl{display:block;margin-bottom:18px;color:var(--grey)}
+.bts-head h2{font-size:clamp(40px,5vw,80px)}
+.bts-head h2 em{font-style:inherit;color:var(--grey)}
+@media (max-width:640px){.bts-head h2{font-size:11vw}}
+.bts-head p{margin:0;max-width:340px;font-size:17px;line-height:1.5;color:#CFCBC4}
+.bts-rows{display:flex;flex-direction:column;gap:8px}
+.bts-row{display:flex;gap:8px;height:clamp(300px,58vh,560px);width:112%;margin-left:-6%;will-change:transform}
+.bts-row.r2{padding-left:4%}
+.shot{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;background:var(--ink);cursor:pointer;overflow:hidden;color:var(--white);font:inherit;text-align:left}
+.shot.w{flex-grow:1.25}.shot.n{flex-grow:.8}
+.shot .cv,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s,transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.shot .cv{background-position:var(--pos,center)}
+.shot.bw .cv,.shot.bw video{filter:grayscale(1) contrast(1.12) brightness(.92)}
+.shot:not(.bw) .cv,.shot:not(.bw) video{filter:saturate(.82) contrast(1.04) sepia(.08)}
+.shot video{opacity:0;object-position:var(--pos,center)}
+.shot.playing video{opacity:1}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0) 32%);opacity:.0;transition:opacity .4s}
+.shot .cap{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;opacity:0;transform:translateY(6px);transition:.4s}
+.shot .cap .mono{display:block;color:var(--grey)}
+.shot .cap b{display:block;margin-top:6px;font-size:18px;line-height:1.05}
+.shot:hover .cv,.shot:hover video,.shot:focus-visible .cv,.shot:focus-visible video{filter:none;transform:scale(1.035)}
+.shot:hover::after,.shot:focus-visible::after,.shot:hover .cap,.shot:focus-visible .cap{opacity:1;transform:none}
+.shot:focus-visible{outline:2px solid var(--white);outline-offset:-2px}
+@media (max-width:760px){
+  .bts{padding:88px 0 96px}
+  .bts-row{width:auto;margin-left:0;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none;transform:none!important}
+  .bts-row::-webkit-scrollbar{display:none}
+  .bts-row.r2{padding-left:16px}
+  .shot,.shot.w,.shot.n{flex:0 0 58vw;aspect-ratio:9/14;scroll-snap-align:start}
+  .shot.w{flex-basis:70vw}
+  .shot .cap,.shot::after{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.bts-row{transform:none!important}.shot .cv,.shot video{transition:none}}
 </style>
 </head>
 <body>
@@ -252,6 +289,17 @@ html.lock{overflow:hidden}
     </div>
   </section>
 </div>
+
+<section id="bastidores" class="bts" aria-label="Bastidores">
+  <div class="wrap bts-head">
+    <div><span class="lbl mono">Bastidores_</span><h2 class="display">Câmera na mão,<br><em>perto das pessoas.</em></h2></div>
+    <p>O que acontece atrás da campanha, do show e do lançamento. Toque numa cena para ver o filme.</p>
+  </div>
+  <div class="bts-rows">
+    <div class="bts-row r1" data-dir="-1"><button class="shot bw" type="button" data-id="1111095526" aria-label="Assistir: Vestibular 2025, Unigrand"><i class="cv cv4" aria-hidden="true"></i><span class="cap"><span class="mono">Unigrand</span><b>Vestibular 2025</b></span></button><button class="shot n" type="button" data-id="1111761143" aria-label="Assistir: Dia das Mães, C. Rolim"><i class="cv cv6" aria-hidden="true"></i><span class="cap"><span class="mono">C. Rolim</span><b>Dia das Mães</b></span></button><button class="shot bw w" type="button" data-id="1248955118" style="--pos:center 40%" aria-label="Assistir: Estilinho, Iguatemi Fortaleza"><i class="cv cv17" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Estilinho</b></span></button><button class="shot n" type="button" data-id="1248955142" style="--pos:center 30%" aria-label="Assistir: Natal 2026, Iguatemi Fortaleza"><i class="cv cv16" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Natal 2026</b></span></button><button class="shot bw" type="button" data-id="1248955137" aria-label="Assistir: Imersão do Cacau, Iguatemi Fortaleza"><i class="cv cv14" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Imersão do Cacau</b></span></button></div>
+    <div class="bts-row r2" data-dir="1"><button class="shot bw" type="button" data-id="1248955160" style="--pos:center 25%" aria-label="Assistir: Loja do Bem, Iguatemi Fortaleza"><i class="cv cv13" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Loja do Bem</b></span></button><button class="shot w" type="button" data-id="1248955134" style="--pos:center 45%" aria-label="Assistir: Icepark 2025, Iguatemi Fortaleza"><i class="cv cv15" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Icepark 2025</b></span></button><button class="shot bw n" type="button" data-id="1248955141" style="--pos:center 35%" aria-label="Assistir: Inauguração Daiso, Iguatemi Fortaleza"><i class="cv cv9" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Inauguração Daiso</b></span></button><button class="shot" type="button" data-id="1248955115" aria-label="Assistir: Estilinho — dia 2, Iguatemi Fortaleza"><i class="cv cv18" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Estilinho — dia 2</b></span></button><button class="shot bw n" type="button" data-id="1248955117" style="--pos:center 20%" aria-label="Assistir: Arena Panini, Iguatemi Fortaleza"><i class="cv cv11" aria-hidden="true"></i><span class="cap"><span class="mono">Iguatemi Fortaleza</span><b>Arena Panini</b></span></button></div>
+  </div>
+</section>
 
 <section class="wrap clients" aria-label="Clientes">
   <span class="mono">Clientes_</span>
@@ -399,6 +447,28 @@ dlg.addEventListener("click",function(e){if(e.target===dlg||e.target.classList.c
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',function(){setH();update()});
   setH();update();
+})();
+</script>
+<script>
+/* Bastidores: as duas fileiras deslizam em sentidos opostos com a rolagem; cada cena abre o trabalho no player;
+   no computador, passar o mouse toca a prévia sem som (quando existe). */
+(function(){
+  var sec=document.getElementById('bastidores');if(!sec)return;
+  var rows=[].slice.call(sec.querySelectorAll('.bts-row'));
+  sec.addEventListener('click',function(e){var b=e.target.closest('.shot');if(!b)return;var c=document.querySelector('#grid .card[data-id="'+b.dataset.id+'"]');if(c)c.click()});
+  var still=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:760px)'),ticking=false;
+  function drift(){ticking=false;if(still.matches||small.matches)return;var r=sec.getBoundingClientRect(),vh=innerHeight;
+    if(r.bottom<0||r.top>vh)return;var k=(vh-r.top)/(vh+r.height)-.5;
+    rows.forEach(function(row){row.style.transform='translate3d('+(k*5*(+row.dataset.dir))+'%,0,0)'})}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(drift)}},{passive:true});
+  addEventListener('resize',drift);drift();
+  if(still.matches||!matchMedia('(hover: hover)').matches)return;
+  var HAS=['1248955161','1248955155','1248955141','1248955116','1248955117','1248955156','1248955160','1248955137','1248955134','1248955142','1248955118','1248955115'];
+  sec.querySelectorAll('.shot').forEach(function(b){if(HAS.indexOf(b.dataset.id)<0)return;
+    b.addEventListener('mouseenter',function(){if(!b.__v){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
+      v.src='https://iandealencar.netlify.app/videos/previews/'+b.dataset.id+'.mp4';v.addEventListener('playing',function(){if(b.__on)b.classList.add('playing')});b.querySelector('.cv').after(v);b.__v=v}
+      b.__on=true;var p=b.__v.play();if(p&&p.catch)p.catch(function(){})});
+    b.addEventListener('mouseleave',function(){b.__on=false;b.classList.remove('playing');if(b.__v)b.__v.pause()})});
 })();
 </script>
 </body>
