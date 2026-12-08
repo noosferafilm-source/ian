@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://i.vimeocdn.com/video/2197669263-eafdf4f81128d593cf0498c34cb5714faee8a1d8dfedbfb4c164201fc8f32fb2-d_720">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--black:#0B0B0B;--ink:#141414;--white:#F4F2EE;--grey:#8F8B85;--red:#E10600;--line:#262626}
 *{box-sizing:border-box}
@@ -184,6 +184,18 @@ html.lock{overflow:hidden}
 .wall span{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,3.2vw,48px);text-transform:none;letter-spacing:0;line-height:1.25;color:var(--white);-webkit-text-stroke:0}
 .wall span:nth-child(even){color:var(--white);-webkit-text-stroke:0;font-style:italic}
 .wall span:not(:last-child)::after{content:"·";display:inline-block;margin:0 .45em;color:#6E6A64;font-style:normal}
+
+/* tipografia unificada: Cormorant Garamond (titulos) + EB Garamond (texto e rotulos); mono so no HUD da camera */
+body{font-family:'EB Garamond',Georgia,serif}
+.mono:not(.hud){font-family:'EB Garamond',Georgia,serif;font-weight:500;letter-spacing:.2em}
+.display{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-style:italic;text-transform:none;letter-spacing:-.01em;line-height:.95}
+.who{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-style:italic;text-transform:none;letter-spacing:0;line-height:1;font-size:clamp(34px,4.2vw,66px)}
+.logo{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:16px;letter-spacing:.24em}
+.tagline .roles,.tagline .ident .roles{font-family:'EB Garamond',Georgia,serif;font-weight:500;letter-spacing:.2em}
+.svc h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-style:italic;text-transform:none;letter-spacing:0;line-height:1.05}
+.card .title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-style:italic;text-transform:none;letter-spacing:0;font-size:24px;line-height:1.05}
+.info h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-style:italic;text-transform:none;letter-spacing:0;line-height:1.02;font-size:clamp(32px,3vw,46px)}
+.n.mono,.tab sup{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em}
 </style>
 </head>
 <body>
